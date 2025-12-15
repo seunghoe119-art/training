@@ -61,14 +61,11 @@ export class MemStorage implements IStorage {
       { id: "sh-form-2", categoryId: "shooting", name: "라인 슈팅", description: "Line Shooting", duration: 300, difficulty: "beginner", subcategory: "폼 슈팅" },
       
       // 슈팅 - 스팟 슈팅 & 미드레인지
-      { id: "sh-spot-1", categoryId: "shooting", name: "5스팟 슈팅", description: "Around the World", duration: 600, difficulty: "intermediate", subcategory: "스팟 슈팅 & 미드레인지" },
-      { id: "sh-spot-2", categoryId: "shooting", name: "뱅크 슛", description: "Bank Shot", duration: 450, difficulty: "intermediate", subcategory: "스팟 슈팅 & 미드레인지" },
-      { id: "sh-spot-3", categoryId: "shooting", name: "엘보우 점퍼", description: "Elbow Jumper", duration: 450, difficulty: "intermediate", subcategory: "스팟 슈팅 & 미드레인지" },
+      { id: "sh-spot-1", categoryId: "shooting", name: "5스팟 3점슈팅", description: "Around the World", duration: 600, difficulty: "intermediate", subcategory: "스팟 슈팅 & 미드레인지" },
       
       // 슈팅 - 무빙 & 드리블 슈팅
       { id: "sh-dyn-1", categoryId: "shooting", name: "풀업 점퍼", description: "Pull-up Jumper", duration: 600, difficulty: "advanced", subcategory: "무빙 & 드리블 슈팅" },
       { id: "sh-dyn-2", categoryId: "shooting", name: "캐치 앤 슛", description: "Catch and Shoot", duration: 450, difficulty: "intermediate", subcategory: "무빙 & 드리블 슈팅" },
-      { id: "sh-dyn-3", categoryId: "shooting", name: "스텝백", description: "Step-back", duration: 600, difficulty: "advanced", subcategory: "무빙 & 드리블 슈팅" },
       
       // 슈팅 - 자유투
       { id: "sh-ft-1", categoryId: "shooting", name: "자유투 루틴 연습", description: "Free Throw Routine", duration: 600, difficulty: "beginner", subcategory: "자유투" },
