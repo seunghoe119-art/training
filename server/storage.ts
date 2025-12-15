@@ -47,6 +47,23 @@ export class MemStorage implements IStorage {
     categories.forEach(cat => {
       this.trainingCategories.set(cat.id, cat);
     });
+
+    const drills: TrainingDrill[] = [
+      { id: "bh-1", categoryId: "ball-handling", name: "파워 드리블 기초", description: "한 손으로 강하게 드리블하는 기초 훈련", duration: 300, difficulty: "beginner" },
+      { id: "bh-2", categoryId: "ball-handling", name: "파워 드리블 응용", description: "다양한 방향으로 파워 드리블 연습", duration: 600, difficulty: "intermediate" },
+      { id: "sh-1", categoryId: "shooting", name: "자유투 폼 연습", description: "정확한 자유투 폼 만들기", duration: 300, difficulty: "beginner" },
+      { id: "sh-2", categoryId: "shooting", name: "자유투 10연속", description: "연속으로 10개 성공하기", duration: 900, difficulty: "advanced" },
+      { id: "dr-1", categoryId: "dribble", name: "크로스오버 기초", description: "기본 크로스오버 동작 연습", duration: 300, difficulty: "beginner" },
+      { id: "dr-2", categoryId: "dribble", name: "스피드 크로스오버", description: "빠른 속도의 크로스오버 드리블", duration: 450, difficulty: "intermediate" },
+      { id: "pa-1", categoryId: "pass", name: "체스트 패스 기초", description: "정확한 체스트 패스 연습", duration: 300, difficulty: "beginner" },
+      { id: "pa-2", categoryId: "pass", name: "원핸드 패스", description: "한 손 패스 동작 연습", duration: 450, difficulty: "intermediate" },
+      { id: "de-1", categoryId: "defense", name: "수비 자세 유지", description: "낮은 자세로 수비 자세 유지하기", duration: 300, difficulty: "beginner" },
+      { id: "de-2", categoryId: "defense", name: "슬라이드 스텝", description: "좌우 슬라이드 스텝 훈련", duration: 600, difficulty: "intermediate" },
+    ];
+
+    drills.forEach(drill => {
+      this.trainingDrills.set(drill.id, drill);
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
