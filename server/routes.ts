@@ -8,6 +8,49 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
 
+  // Get all drill counts for a specific date with drill info
+  app.get("/api/drill-counts/by-date", async (req, res) => {
+    try {
+      const { date } = req.query;
+      
+      if (!date) {
+        return res.status(400).json({ error: "Date is required" });
+      }
+
+      const { data, error } = await supabase
+        .from('drill_counts')
+        .select('*')
+        .eq('date', date as string)
+        .gt('count', 0);
+
+      if (error && error.code !== 'PGRST116') {
+        return res.status(500).json({ error: error.message });
+      }
+
+      if (!data || data.length === 0) {
+        return res.json([]);
+      }
+
+      // Map drill IDs to drill info from storage
+      const result = await Promise.all(
+        data.map(async (record: any) => {
+          const drill = await storage.getDrill(record.drill_id);
+          const category = drill ? await storage.getTrainingCategory(drill.categoryId) : null;
+          return {
+            drillId: record.drill_id,
+            drillName: drill?.name || record.drill_id,
+            count: record.count,
+            category: category?.title || "기타",
+          };
+        })
+      );
+
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch drill counts by date" });
+    }
+  });
+
   // Drill count routes - Supabase 연동
   app.get("/api/drill-counts/:drillId", async (req, res) => {
     try {

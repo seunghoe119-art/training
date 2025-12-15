@@ -1,4 +1,4 @@
-import { ClipboardCheck, IdCard, Map, Store } from "lucide-react";
+import { ClipboardCheck, IdCard, Calendar, Store } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
 interface NavItem {
@@ -11,7 +11,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: "training", icon: ClipboardCheck, label: "트레이닝", path: "/" },
   { id: "profile", icon: IdCard, label: "프로필", path: "/profile" },
-  { id: "tactics", icon: Map, label: "전술", path: "/tactics" },
+  { id: "calendar", icon: Calendar, label: "달력", path: "/calendar" },
   { id: "store", icon: Store, label: "상점", path: "/store" },
 ];
 
@@ -28,7 +28,7 @@ export default function BottomNavigation({
     if (activeTab) return activeTab;
     if (location === "/" || location.startsWith("/category")) return "training";
     if (location === "/profile") return "profile";
-    if (location === "/tactics") return "tactics";
+    if (location === "/calendar") return "calendar";
     if (location === "/store") return "store";
     return "training";
   };
