@@ -6,11 +6,36 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  
+  app.get("/api/training-categories", async (req, res) => {
+    try {
+      const categories = await storage.getAllTrainingCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch training categories" });
+    }
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/training-categories/:id", async (req, res) => {
+    try {
+      const category = await storage.getTrainingCategory(req.params.id);
+      if (!category) {
+        return res.status(404).json({ error: "Category not found" });
+      }
+      res.json(category);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch training category" });
+    }
+  });
+
+  app.get("/api/training-categories/:categoryId/drills", async (req, res) => {
+    try {
+      const drills = await storage.getDrillsByCategory(req.params.categoryId);
+      res.json(drills);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch drills" });
+    }
+  });
 
   return httpServer;
 }

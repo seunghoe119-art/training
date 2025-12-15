@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -16,3 +16,34 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const trainingCategories = pgTable("training_categories", {
+  id: varchar("id").primaryKey(),
+  title: text("title").notNull(),
+  subtitle: text("subtitle").notNull(),
+  imageKey: text("image_key").notNull(),
+  order: integer("order").notNull(),
+});
+
+export const insertTrainingCategorySchema = createInsertSchema(trainingCategories).omit({
+  id: true,
+});
+
+export type InsertTrainingCategory = z.infer<typeof insertTrainingCategorySchema>;
+export type TrainingCategory = typeof trainingCategories.$inferSelect;
+
+export const trainingDrills = pgTable("training_drills", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  categoryId: varchar("category_id").notNull(),
+  name: text("name").notNull(),
+  description: text("description"),
+  duration: integer("duration"),
+  difficulty: text("difficulty"),
+});
+
+export const insertTrainingDrillSchema = createInsertSchema(trainingDrills).omit({
+  id: true,
+});
+
+export type InsertTrainingDrill = z.infer<typeof insertTrainingDrillSchema>;
+export type TrainingDrill = typeof trainingDrills.$inferSelect;
