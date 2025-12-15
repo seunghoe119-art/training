@@ -5,11 +5,15 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import CategoryDetail from "@/pages/category-detail";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/category/:categoryId">
+        {(params) => <CategoryDetail categoryId={params.categoryId} />}
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import TrainingCard from "@/components/TrainingCard";
 import BottomNavigation from "@/components/BottomNavigation";
@@ -21,13 +22,14 @@ const imageMap: Record<string, string> = {
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("training");
+  const [, setLocation] = useLocation();
 
   const { data: categories, isLoading } = useQuery<TrainingCategory[]>({
     queryKey: ["/api/training-categories"],
   });
 
   const handleCardClick = (cardId: string) => {
-    console.log(`Training card clicked: ${cardId}`);
+    setLocation(`/category/${cardId}`);
   };
 
   const handleSettingsClick = () => {

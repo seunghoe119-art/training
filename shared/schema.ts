@@ -39,6 +39,7 @@ export const trainingDrills = pgTable("training_drills", {
   description: text("description"),
   duration: integer("duration"),
   difficulty: text("difficulty"),
+  subcategory: text("subcategory"),
 });
 
 export const insertTrainingDrillSchema = createInsertSchema(trainingDrills).omit({
