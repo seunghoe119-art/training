@@ -11,7 +11,25 @@ interface DrillRecord {
   drillName: string;
   count: number;
   category: string;
+  categoryId: string;
 }
+
+const getCategoryColor = (categoryId: string) => {
+  switch (categoryId) {
+    case 'ball-handling':
+      return { bg: 'bg-orange-500/20 dark:bg-orange-500/30', border: 'border-l-4 border-l-orange-500', text: 'text-orange-600 dark:text-orange-400' };
+    case 'shooting':
+      return { bg: 'bg-red-500/20 dark:bg-red-500/30', border: 'border-l-4 border-l-red-500', text: 'text-red-600 dark:text-red-400' };
+    case 'dribble':
+      return { bg: 'bg-blue-500/20 dark:bg-blue-500/30', border: 'border-l-4 border-l-blue-500', text: 'text-blue-600 dark:text-blue-400' };
+    case 'pass':
+      return { bg: 'bg-green-500/20 dark:bg-green-500/30', border: 'border-l-4 border-l-green-500', text: 'text-green-600 dark:text-green-400' };
+    case 'defense':
+      return { bg: 'bg-purple-500/20 dark:bg-purple-500/30', border: 'border-l-4 border-l-purple-500', text: 'text-purple-600 dark:text-purple-400' };
+    default:
+      return { bg: 'bg-muted', border: '', text: 'text-muted-foreground' };
+  }
+};
 
 function formatLocalDate(date: Date): string {
   const year = date.getFullYear();
@@ -75,33 +93,36 @@ export default function CalendarPage() {
             </div>
           ) : drillRecords && drillRecords.length > 0 ? (
             <div className="flex flex-col gap-3">
-              {drillRecords.map((record, index) => (
-                <Card 
-                  key={`${record.drillId}-${index}`}
-                  className="p-4"
-                  data-testid={`card-drill-record-${index}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 
-                        className="font-semibold text-foreground"
-                        data-testid={`text-drill-name-${index}`}
+              {drillRecords.map((record, index) => {
+                const colors = getCategoryColor(record.categoryId);
+                return (
+                  <div 
+                    key={`${record.drillId}-${index}`}
+                    className={`p-4 rounded-md ${colors.bg} ${colors.border}`}
+                    data-testid={`card-drill-record-${index}`}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex-1 min-w-0">
+                        <h3 
+                          className="font-semibold text-foreground truncate"
+                          data-testid={`text-drill-name-${index}`}
+                        >
+                          {record.drillName}
+                        </h3>
+                        <p className={`text-sm ${colors.text}`}>
+                          {record.category}
+                        </p>
+                      </div>
+                      <div 
+                        className={`text-2xl font-bold ${colors.text} flex-shrink-0`}
+                        data-testid={`text-drill-count-${index}`}
                       >
-                        {record.drillName}
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {record.category}
-                      </p>
-                    </div>
-                    <div 
-                      className="text-2xl font-bold text-primary"
-                      data-testid={`text-drill-count-${index}`}
-                    >
-                      {record.count}회
+                        {record.count}회
+                      </div>
                     </div>
                   </div>
-                </Card>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <Card className="p-8 text-center" data-testid="card-empty-state">

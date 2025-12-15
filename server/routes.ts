@@ -41,6 +41,7 @@ export async function registerRoutes(
             drillName: drill?.name || record.drill_id,
             count: record.count,
             category: category?.title || "기타",
+            categoryId: drill?.categoryId || "other",
           };
         })
       );
