@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import CategoryDetail from "@/pages/category-detail";
 import Profile from "@/pages/profile";
+import DrillCounter from "@/pages/drill-counter";
 
 function Router() {
   return (
@@ -15,6 +16,9 @@ function Router() {
       <Route path="/profile" component={Profile} />
       <Route path="/category/:categoryId">
         {(params) => <CategoryDetail categoryId={params.categoryId} />}
+      </Route>
+      <Route path="/drill/:drillId">
+        {(params) => <DrillCounter drillId={params.drillId} drillName={new URLSearchParams(window.location.search).get('name') || undefined} />}
       </Route>
       <Route component={NotFound} />
     </Switch>

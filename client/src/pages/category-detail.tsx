@@ -25,8 +25,8 @@ export default function CategoryDetail({ categoryId }: CategoryDetailProps) {
     setLocation("/");
   };
 
-  const handleDrillClick = (drillId: string) => {
-    console.log(`Drill clicked: ${drillId}`);
+  const handleDrillClick = (drillId: string, drillName: string) => {
+    setLocation(`/drill/${drillId}?name=${encodeURIComponent(drillName)}`);
   };
 
   const groupedDrills = drills?.reduce((acc, drill) => {
@@ -114,7 +114,7 @@ export default function CategoryDetail({ categoryId }: CategoryDetailProps) {
                         description={drill.description}
                         difficulty={drill.difficulty}
                         duration={drill.duration}
-                        onClick={() => handleDrillClick(drill.id)}
+                        onClick={() => handleDrillClick(drill.id, drill.name)}
                       />
                     ))}
                   </div>

@@ -48,3 +48,13 @@ export const insertTrainingDrillSchema = createInsertSchema(trainingDrills).omit
 
 export type InsertTrainingDrill = z.infer<typeof insertTrainingDrillSchema>;
 export type TrainingDrill = typeof trainingDrills.$inferSelect;
+
+// Drill count type for Supabase (not using Drizzle since Supabase is separate)
+export interface DrillCount {
+  id: string;
+  drill_id: string;
+  count: number;
+  date: string; // YYYY-MM-DD format
+  created_at?: string;
+  updated_at?: string;
+}
