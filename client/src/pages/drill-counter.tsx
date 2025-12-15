@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
 import { ArrowLeft, Timer, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/lib/supabase";
+import { getTodayDrillCount, updateDrillCount } from "@/lib/supabase";
 
 interface DrillCounterProps {
   drillId: string;
@@ -16,28 +16,10 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
   const [isRunning, setIsRunning] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
 
-  const getTodayDate = () => {
-    const today = new Date();
-    return today.toISOString().split('T')[0];
-  };
-
   const fetchTodayCount = useCallback(async () => {
     try {
-      const today = getTodayDate();
-      const { data, error } = await supabase
-        .from('drill_counts')
-        .select('*')
-        .eq('drill_id', drillId)
-        .eq('date', today)
-        .single();
-
-      if (error && error.code !== 'PGRST116') {
-        console.error('Error fetching count:', error);
-      }
-
-      if (data) {
-        setCount(data.count);
-      }
+      const todayCount = await getTodayDrillCount(drillId);
+      setCount(todayCount);
     } catch (err) {
       console.error('Failed to fetch count:', err);
     } finally {
@@ -47,29 +29,7 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
 
   const saveCount = useCallback(async (newCount: number) => {
     try {
-      const today = getTodayDate();
-      
-      const { data: existing } = await supabase
-        .from('drill_counts')
-        .select('id')
-        .eq('drill_id', drillId)
-        .eq('date', today)
-        .single();
-
-      if (existing) {
-        await supabase
-          .from('drill_counts')
-          .update({ count: newCount, updated_at: new Date().toISOString() })
-          .eq('id', existing.id);
-      } else {
-        await supabase
-          .from('drill_counts')
-          .insert({
-            drill_id: drillId,
-            count: newCount,
-            date: today,
-          });
-      }
+      await updateDrillCount(drillId, newCount);
     } catch (err) {
       console.error('Failed to save count:', err);
     }
