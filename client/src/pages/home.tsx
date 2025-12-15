@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import TrainingCard from "@/components/TrainingCard";
 import BottomNavigation from "@/components/BottomNavigation";
+import type { TrainingCategory } from "@shared/schema";
 
 import powerDribbleImg from "@assets/generated_images/basketball_player_power_dribble.png";
 import freeThrowImg from "@assets/generated_images/basketball_player_free_throw.png";
@@ -9,46 +11,20 @@ import crossoverImg from "@assets/generated_images/basketball_player_crossover_d
 import chestPassImg from "@assets/generated_images/basketball_player_chest_pass.png";
 import defenseImg from "@assets/generated_images/basketball_player_defensive_stance.png";
 
-const trainingCards = [
-  {
-    id: "ball-handling",
-    title: "볼 핸들링",
-    subtitle: "파워 드리블 (한 손)",
-    imageSrc: powerDribbleImg,
-    imageAlt: "Power dribble technique",
-  },
-  {
-    id: "shooting",
-    title: "슈팅",
-    subtitle: "자유투",
-    imageSrc: freeThrowImg,
-    imageAlt: "Free throw technique",
-  },
-  {
-    id: "dribble",
-    title: "드리블",
-    subtitle: "파워 드리블 크로스오버",
-    imageSrc: crossoverImg,
-    imageAlt: "Crossover dribble technique",
-  },
-  {
-    id: "pass",
-    title: "패스",
-    subtitle: "체스트 패스",
-    imageSrc: chestPassImg,
-    imageAlt: "Chest pass technique",
-  },
-  {
-    id: "defense",
-    title: "수비",
-    subtitle: "맨투맨 수비",
-    imageSrc: defenseImg,
-    imageAlt: "Man-to-man defense",
-  },
-];
+const imageMap: Record<string, string> = {
+  power_dribble: powerDribbleImg,
+  free_throw: freeThrowImg,
+  crossover: crossoverImg,
+  chest_pass: chestPassImg,
+  defense: defenseImg,
+};
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("training");
+
+  const { data: categories, isLoading } = useQuery<TrainingCategory[]>({
+    queryKey: ["/api/training-categories"],
+  });
 
   const handleCardClick = (cardId: string) => {
     console.log(`Training card clicked: ${cardId}`);
@@ -78,18 +54,30 @@ export default function Home() {
             모든 루키 번들
           </h2>
           
-          <div className="flex flex-col gap-4">
-            {trainingCards.map((card) => (
-              <TrainingCard
-                key={card.id}
-                title={card.title}
-                subtitle={card.subtitle}
-                imageSrc={card.imageSrc}
-                imageAlt={card.imageAlt}
-                onClick={() => handleCardClick(card.id)}
-              />
-            ))}
-          </div>
+          {isLoading ? (
+            <div className="flex flex-col gap-4">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div 
+                  key={i}
+                  className="w-full h-[180px] rounded-lg bg-muted animate-pulse"
+                  data-testid={`skeleton-card-${i}`}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {categories?.map((category) => (
+                <TrainingCard
+                  key={category.id}
+                  title={category.title}
+                  subtitle={category.subtitle}
+                  imageSrc={imageMap[category.imageKey] || powerDribbleImg}
+                  imageAlt={category.title}
+                  onClick={() => handleCardClick(category.id)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </main>
       
