@@ -1,5 +1,6 @@
 import { ChevronRight, ChevronDown, Shield, Trophy, Coins, Target, Crosshair, Zap, Circle, Award } from "lucide-react";
 import BottomNavigation from "@/components/BottomNavigation";
+import PageHeader from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
 
 interface StatItem {

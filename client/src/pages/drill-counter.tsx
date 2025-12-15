@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import { useLocation } from "wouter";
 import { ArrowLeft, Timer, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getTodayDrillCount, updateDrillCount } from "@/lib/supabase";
@@ -10,7 +9,6 @@ interface DrillCounterProps {
 }
 
 export default function DrillCounter({ drillId, drillName }: DrillCounterProps) {
-  const [, setLocation] = useLocation();
   const [count, setCount] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isRunning, setIsRunning] = useState(true);
@@ -57,7 +55,7 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
 
   const handleEnd = () => {
     setIsRunning(false);
-    setLocation(-1 as any);
+    window.history.back();
   };
 
   const handleRest = () => {
@@ -91,7 +89,7 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
         <Button 
           variant="ghost" 
           size="icon"
-          onClick={() => setLocation(-1 as any)}
+          onClick={() => window.history.back()}
           className="text-white"
           data-testid="button-back"
         >

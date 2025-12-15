@@ -47,7 +47,7 @@ export async function registerRoutes(
         // Update existing record
         const { error } = await supabase
           .from('drill_counts')
-          .update({ count, updated_at: new Date().toISOString() })
+          .update({ count })
           .eq('id', existing.id);
 
         if (error) {
