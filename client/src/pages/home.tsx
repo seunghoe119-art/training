@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import Header from "@/components/Header";
@@ -21,7 +20,6 @@ const imageMap: Record<string, string> = {
 };
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState("training");
   const [, setLocation] = useLocation();
 
   const { data: categories, isLoading } = useQuery<TrainingCategory[]>({
@@ -83,10 +81,7 @@ export default function Home() {
         </div>
       </main>
       
-      <BottomNavigation 
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
+      <BottomNavigation />
     </div>
   );
 }
