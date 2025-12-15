@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
-import { ArrowLeft, Timer, X } from "lucide-react";
+import { ArrowLeft, Timer, X, RotateCcw, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getTodayDrillCount, updateDrillCount } from "@/lib/supabase";
+import { useToast } from "@/hooks/use-toast";
 
 interface DrillCounterProps {
   drillId: string;
@@ -13,6 +14,8 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
   const [duration, setDuration] = useState(0);
   const [isRunning, setIsRunning] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const { toast } = useToast();
 
   const fetchTodayCount = useCallback(async () => {
     try {
@@ -60,6 +63,35 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
 
   const handleRest = () => {
     setIsRunning(!isRunning);
+  };
+
+  const handleReset = async () => {
+    setCount(0);
+    setDuration(0);
+    await saveCount(0);
+    toast({
+      title: "초기화 완료",
+      description: "카운트가 0으로 초기화되었습니다.",
+    });
+  };
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      await saveCount(count);
+      toast({
+        title: "저장 완료",
+        description: `${count}회가 저장되었습니다. 자정(00:00)까지 유지됩니다.`,
+      });
+    } catch (err) {
+      toast({
+        title: "저장 실패",
+        description: "다시 시도해주세요.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const formatDuration = (seconds: number) => {
@@ -168,7 +200,7 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
           </div>
         </div>
 
-        <div className="flex gap-4">
+        <div className="grid grid-cols-2 gap-3">
           <Button
             variant="outline"
             className="flex items-center gap-2 px-6 py-3 bg-transparent border-white/30 text-white"
@@ -186,6 +218,25 @@ export default function DrillCounter({ drillId, drillName }: DrillCounterProps) 
           >
             <X className="w-5 h-5" />
             <span>End</span>
+          </Button>
+          <Button
+            variant="outline"
+            className="flex items-center gap-2 px-6 py-3 bg-transparent border-white/30 text-white"
+            onClick={handleReset}
+            data-testid="button-reset"
+          >
+            <RotateCcw className="w-5 h-5" />
+            <span>Reset</span>
+          </Button>
+          <Button
+            variant="outline"
+            className="flex items-center gap-2 px-6 py-3 bg-transparent border-white/30 text-white"
+            onClick={handleSave}
+            disabled={isSaving}
+            data-testid="button-save"
+          >
+            <Save className="w-5 h-5" />
+            <span>{isSaving ? "저장 중..." : "Save"}</span>
           </Button>
         </div>
       </main>
